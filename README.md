@@ -1,3 +1,12 @@
+---
+title: SlotKeeper
+emoji: 📦
+colorFrom: blue
+colorTo: purple
+sdk: docker
+pinned: false
+---
+
 # SlotKeeper — Adaptive Warehouse Slotting RL Environment
 
 ## What This Is
@@ -33,28 +42,28 @@ ATCH  ZONE    ZONE    ZONE    ZONE    ZONE    ZONE    ZONE
 
 Every call to `step()` and `reset()` returns an `Observation` object:
 
-| Field | Type | Description |
-|---|---|---|
-| `agent_position` | `tuple[int, int]` | Current `(row, col)` of the robot |
-| `grid` | `list[list[str \| null]]` | 8×8 grid — each cell is a SKU string or `null` |
-| `demand_history` | `dict[str, int]` | SKU → request count over last 20 steps |
-| `order_queue` | `list[str]` | Next 5 upcoming orders (current order is first) |
-| `holding` | `str \| null` | SKU currently carried, or null |
-| `step_count` | `int` | Steps elapsed this episode |
-| `budget_remaining` | `int` | Steps remaining before episode ends |
-| `zone_summary` | `dict[str, list[str]]` | Which SKUs are in hot / warm / cold zones |
+| Field              | Type                      | Description                                     |
+| ------------------ | ------------------------- | ----------------------------------------------- |
+| `agent_position`   | `tuple[int, int]`         | Current `(row, col)` of the robot               |
+| `grid`             | `list[list[str \| null]]` | 8×8 grid — each cell is a SKU string or `null`  |
+| `demand_history`   | `dict[str, int]`          | SKU → request count over last 20 steps          |
+| `order_queue`      | `list[str]`               | Next 5 upcoming orders (current order is first) |
+| `holding`          | `str \| null`             | SKU currently carried, or null                  |
+| `step_count`       | `int`                     | Steps elapsed this episode                      |
+| `budget_remaining` | `int`                     | Steps remaining before episode ends             |
+| `zone_summary`     | `dict[str, list[str]]`    | Which SKUs are in hot / warm / cold zones       |
 
 ---
 
 ## Action Space
 
-| Action | Parameters | Description |
-|---|---|---|
-| `MOVE` | `direction: UP \| DOWN \| LEFT \| RIGHT` | Move one cell |
-| `PICK` | — | Pick up item at agent's current cell |
-| `PLACE` | `target_slot: [row, col]` | Place held item at a grid position |
-| `DELIVER` | — | Deliver held item (must be in col 0 or 1, holding current order) |
-| `WAIT` | — | Do nothing (penalized) |
+| Action    | Parameters                               | Description                                                      |
+| --------- | ---------------------------------------- | ---------------------------------------------------------------- |
+| `MOVE`    | `direction: UP \| DOWN \| LEFT \| RIGHT` | Move one cell                                                    |
+| `PICK`    | —                                        | Pick up item at agent's current cell                             |
+| `PLACE`   | `target_slot: [row, col]`                | Place held item at a grid position                               |
+| `DELIVER` | —                                        | Deliver held item (must be in col 0 or 1, holding current order) |
+| `WAIT`    | —                                        | Do nothing (penalized)                                           |
 
 ```json
 // Examples
@@ -74,14 +83,14 @@ Each step returns a `Reward` breakdown:
 reward.value = delivery_efficiency + slot_alignment + step_cost + reorg_cost + idle_penalty + invalid_penalty
 ```
 
-| Component | Range | Trigger |
-|---|---|---|
+| Component             | Range        | Trigger                                                                   |
+| --------------------- | ------------ | ------------------------------------------------------------------------- |
 | `delivery_efficiency` | +1.5 to +2.5 | Successful delivery. Scales with how close the pick slot was to dispatch. |
-| `slot_alignment` | ~+0.002–0.05 | Every step. Bonus for having high-demand SKUs near dispatch. |
-| `step_cost` | –0.02 | Every step. Encourages efficiency. |
-| `reorg_cost` | –0.15 | Placing a non-order item. Costs now, pays off in future deliveries. |
-| `idle_penalty` | –0.20 | WAIT action. |
-| `invalid_penalty` | –0.1 to –0.5 | Illegal actions (walk into wall, pick empty cell, etc.) |
+| `slot_alignment`      | ~+0.002–0.05 | Every step. Bonus for having high-demand SKUs near dispatch.              |
+| `step_cost`           | –0.02        | Every step. Encourages efficiency.                                        |
+| `reorg_cost`          | –0.15        | Placing a non-order item. Costs now, pays off in future deliveries.       |
+| `idle_penalty`        | –0.20        | WAIT action.                                                              |
+| `invalid_penalty`     | –0.1 to –0.5 | Illegal actions (walk into wall, pick empty cell, etc.)                   |
 
 **Reward range:** `[-2.0, 2.5]`
 
@@ -116,15 +125,15 @@ Hot zone capacity is limited to 6 slots. 12 SKUs compete for placement under bur
 
 ## API Endpoints
 
-| Endpoint | Method | Description |
-|---|---|---|
-| `/reset` | POST | Start new episode. Body: `{"task": "STATIC_DEMAND", "seed": 42}` |
-| `/step` | POST | Take one action. Body: `{"action": {"type": "MOVE", "direction": "RIGHT"}}` |
-| `/state` | GET | Full internal state dump |
-| `/tasks` | GET | List all tasks with descriptions and action schema |
-| `/grader` | POST | Score current episode trajectory. Returns `{"score": 0.0–1.0, ...}` |
-| `/baseline` | GET | Run LLM baseline agent (requires `OPENAI_API_KEY` env var) |
-| `/health` | GET | Health check — returns `{"status": "ok"}` |
+| Endpoint    | Method | Description                                                                 |
+| ----------- | ------ | --------------------------------------------------------------------------- |
+| `/reset`    | POST   | Start new episode. Body: `{"task": "STATIC_DEMAND", "seed": 42}`            |
+| `/step`     | POST   | Take one action. Body: `{"action": {"type": "MOVE", "direction": "RIGHT"}}` |
+| `/state`    | GET    | Full internal state dump                                                    |
+| `/tasks`    | GET    | List all tasks with descriptions and action schema                          |
+| `/grader`   | POST   | Score current episode trajectory. Returns `{"score": 0.0–1.0, ...}`         |
+| `/baseline` | GET    | Run LLM baseline agent (requires `OPENAI_API_KEY` env var)                  |
+| `/health`   | GET    | Health check — returns `{"status": "ok"}`                                   |
 
 ---
 
@@ -192,20 +201,20 @@ python inference.py
 
 Scores from running `baseline_gemini.py` with `gemma-4-31b-it` (100 steps, seed=42):
 
-| Task | Score | Orders Fulfilled | Notes |
-|---|---|---|---|
-| STATIC_DEMAND | 0.8592 | 18/19 | High fulfillment rate |
-| SHIFTING_DEMAND | 0.2250 | 16/17 | Demand adaptation is hard |
-| CONSTRAINED_HOT_ZONE | 0.5237 | 18/19 | Eviction policy matters |
-| **Average** | **0.536** | | |
+| Task                 | Score     | Orders Fulfilled | Notes                     |
+| -------------------- | --------- | ---------------- | ------------------------- |
+| STATIC_DEMAND        | 0.8592    | 18/19            | High fulfillment rate     |
+| SHIFTING_DEMAND      | 0.2250    | 16/17            | Demand adaptation is hard |
+| CONSTRAINED_HOT_ZONE | 0.5237    | 18/19            | Eviction policy matters   |
+| **Average**          | **0.536** |                  |                           |
 
 Heuristic baselines (no LLM, near-instant):
 
-| Policy | STATIC | SHIFTING | CONSTRAINED |
-|---|---|---|---|
-| Fast Heuristic | ~0.72 | ~0.38 | ~0.41 |
-| Physical LRU | ~0.74 | ~0.41 | ~0.48 |
-| Physical LFU | ~0.71 | ~0.39 | ~0.45 |
+| Policy         | STATIC | SHIFTING | CONSTRAINED |
+| -------------- | ------ | -------- | ----------- |
+| Fast Heuristic | ~0.72  | ~0.38    | ~0.41       |
+| Physical LRU   | ~0.74  | ~0.41    | ~0.48       |
+| Physical LFU   | ~0.71  | ~0.39    | ~0.45       |
 
 ---
 
