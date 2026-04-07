@@ -1,0 +1,93 @@
+name: slotkeeper
+version: "1.0.0"
+description: >
+  Adaptive Warehouse Slotting RL Environment. An agent manages a physical
+  warehouse grid, learning to position high-demand items near the dispatch
+  station based on evolving demand patterns — equivalent to learning cache
+  eviction policy in physical space.
+
+author: Satvik Sawhney
+tags:
+  - openenv
+  - warehouse
+  - logistics
+  - caching
+  - rl-environment
+  - real-world
+
+tasks:
+  - id: STATIC_DEMAND
+    name: Static Demand
+    difficulty: easy
+    description: >
+      Fixed demand distribution. Agent learns to relocate hot SKUs to the
+      hot zone (columns 0–1) for efficient retrieval. Scored on slot
+      alignment quality and fulfillment efficiency.
+
+  - id: SHIFTING_DEMAND
+    name: Shifting Demand
+    difficulty: medium
+    description: >
+      Demand distribution rotates twice mid-episode. Agent must detect
+      shifts and proactively re-slot items. Scored per-phase — early
+      adaptation earns higher reward.
+
+  - id: CONSTRAINED_HOT_ZONE
+    name: Constrained Hot Zone
+    difficulty: hard
+    description: >
+      Hot zone capacity limited to 6 slots for 12 competing SKUs.
+      Bursty demand forces eviction decisions. Agent must learn optimal
+      cache replacement policy under physical movement constraints.
+
+observation_space:
+  type: object
+  fields:
+    - name: agent_position
+      type: "tuple[int, int]"
+      description: Current (row, col) position of the robot
+    - name: grid
+      type: "list[list[str | null]]"
+      description: 8x8 grid showing SKU at each cell (null = empty)
+    - name: demand_history
+      type: "dict[str, int]"
+      description: SKU to request count over last 20 steps
+    - name: order_queue
+      type: "list[str]"
+      description: Next 5 upcoming orders (current order is first)
+    - name: holding
+      type: "str | null"
+      description: SKU currently held by agent, or null
+    - name: step_count
+      type: int
+    - name: budget_remaining
+      type: int
+    - name: zone_summary
+      type: "dict[str, list[str]]"
+      description: Which SKUs are in hot / warm / cold zones
+
+action_space:
+  type: object
+  required: [type]
+  actions:
+    - type: MOVE
+      params: {direction: "UP | DOWN | LEFT | RIGHT"}
+    - type: PICK
+      params: {}
+    - type: PLACE
+      params: {target_slot: "[row, col]"}
+    - type: DELIVER
+      params: {}
+    - type: WAIT
+      params: {}
+
+reward_range: [-2.0, 3.0]
+episode_steps: 200
+
+endpoints:
+  reset: POST /reset
+  step: POST /step
+  state: GET /state
+  tasks: GET /tasks
+  grader: POST /grader
+  baseline: GET /baseline

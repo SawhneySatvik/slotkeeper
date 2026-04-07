@@ -1,0 +1,44 @@
+{
+  "provider": "gemini",
+  "model": "gemma-4-31b-it",
+  "seed": 42,
+  "tasks": {
+    "STATIC_DEMAND": {
+      "task": "STATIC_DEMAND",
+      "grader": "grade_static_demand",
+      "score": 0.8592,
+      "orders_fulfilled": 18,
+      "total_orders": 19,
+      "fulfillment_rate": 0.9473684210526315,
+      "steps_taken": 100,
+      "episode_done": false,
+      "total_reward": 32.5125,
+      "parse_errors": 0
+    },
+    "SHIFTING_DEMAND": {
+      "task": "SHIFTING_DEMAND",
+      "grader": "grade_shifting_demand",
+      "score": 0.225,
+      "orders_fulfilled": 16,
+      "total_orders": 17,
+      "fulfillment_rate": 0.9411764705882353,
+      "steps_taken": 100,
+      "episode_done": false,
+      "total_reward": 26.8597,
+      "parse_errors": 0
+    },
+    "CONSTRAINED_HOT_ZONE": {
+      "task": "CONSTRAINED_HOT_ZONE",
+      "grader": "grade_constrained_hot_zone",
+      "score": 0.5237,
+      "orders_fulfilled": 18,
+      "total_orders": 19,
+      "fulfillment_rate": 0.9473684210526315,
+      "steps_taken": 100,
+      "episode_done": false,
+      "total_reward": 32.5125,
+      "parse_errors": 0
+    }
+  },
+  "average_score": 0.536
+}

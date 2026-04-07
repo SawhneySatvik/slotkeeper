@@ -1,0 +1,1246 @@
+SlotKeeper Gemini Baseline Evaluation
+Model: gemma-4-31b-it | Max steps: 100 | Seed: 42
+
+==================================================
+  Task: STATIC_DEMAND
+==================================================
+
+  [step   1] Order: SKU_02   | Pos: (5, 1) | Hold: -        | Reward: -0.020
+      [Thought]: I am at [4, 1]. The target item SKU_02 is at [7, 2]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step   2] Order: SKU_02   | Pos: (6, 1) | Hold: -        | Reward: -0.020
+      [Thought]: I am at [5, 1]. The target item SKU_02 is at [7, 2]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step   3] Order: SKU_02   | Pos: (7, 1) | Hold: -        | Reward: -0.020
+      [Thought]: I am at [6, 1]. The target SKU_02 is at [7, 2]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step   4] Order: SKU_02   | Pos: (7, 2) | Hold: -        | Reward: -0.020
+      [Thought]: I am at [7, 1]. The target item SKU_02 is at [7, 2]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step   5] Order: SKU_02   | Pos: (7, 2) | Hold: SKU_02   | Reward: -0.020
+      [Thought]: I am at [7, 2], which is the target location for SKU_02. I am not holding any item, so I should pick up SKU_02.
+      [Action] : PICK
+
+  [step   6] Order: SKU_02   | Pos: (7, 1) | Hold: SKU_02   | Reward: -0.020
+      [Thought]: I am at [7, 2] and holding SKU_02. To fulfill the order, I need to deliver it to the dispatch area (column 0 or 1). I will move LEFT to reach column 1.
+      [Action] : MOVE LEFT
+
+  [step   7] Order: SKU_02   | Pos: (7, 1) | Hold: SKU_02   | Reward: +2.231
+      [Thought]: I am at [7, 1] and holding SKU_02, which is the current order. Since I am in column 1, I can deliver it now.
+      [Action] : DELIVER
+
+  [step   8] Order: SKU_00   | Pos: (7, 1) | Hold: -        | Reward: -0.169
+      [Thought]: I am currently holding SKU_02, but the current order is SKU_00. I cannot pick up SKU_00 while holding another item, and I cannot deliver SKU_02 because it is not the current order. I must first place SKU_02 in an available slot. I will place it at my current position [7, 1] to clear my hands.
+      [Action] : PLACE (7, 1)
+
+  [step   9] Order: SKU_00   | Pos: (6, 1) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [7, 1]. The target item SKU_00 is at [4, 3]. I need to move UP to reach row 4.
+      [Action] : MOVE UP
+
+  [step  10] Order: SKU_00   | Pos: (5, 1) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [6, 1]. The target item SKU_00 is at [4, 3]. I need to move UP to reach row 4.
+      [Action] : MOVE UP
+
+  [step  11] Order: SKU_00   | Pos: (4, 1) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [5, 1]. The target item SKU_00 is at [4, 3]. I need to move UP to reach row 4.
+      [Action] : MOVE UP
+
+  [step  12] Order: SKU_00   | Pos: (4, 2) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [4, 1]. The target item SKU_00 is at [4, 3]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  13] Order: SKU_00   | Pos: (4, 3) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [4, 2]. The target item SKU_00 is at [4, 3]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  14] Order: SKU_00   | Pos: (4, 3) | Hold: SKU_00   | Reward: -0.020
+      [Thought]: I am at [4, 3], which is the target location for SKU_00. I am not holding any item, so I will pick up SKU_00.
+      [Action] : PICK
+
+  [step  15] Order: SKU_00   | Pos: (4, 2) | Hold: SKU_00   | Reward: -0.020
+      [Thought]: I am currently holding SKU_00, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (4, 3), so I will move LEFT towards the dispatch area.
+      [Action] : MOVE LEFT
+
+  [step  16] Order: SKU_00   | Pos: (4, 1) | Hold: SKU_00   | Reward: -0.020
+      [Thought]: I am at [4, 2] and holding SKU_00. To deliver it, I need to be in column 0 or 1. I will move LEFT to reach column 1.
+      [Action] : MOVE LEFT
+
+  [step  17] Order: SKU_00   | Pos: (4, 1) | Hold: SKU_00   | Reward: +2.105
+      [Thought]: I am at (4, 1) and holding SKU_00, which is the current order. Since I am in column 1, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  18] Order: SKU_00   | Pos: (4, 1) | Hold: SKU_00   | Reward: +1.480
+      [Thought]: I am at [4,1] and I am holding SKU_00, which is the current order. Since I am in column 1, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  19] Order: SKU_00   | Pos: (4, 1) | Hold: SKU_00   | Reward: +1.480
+      [Thought]: I am at [4,1] and I am holding SKU_00, which is the current order. Since I am in column 1, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  20] Order: SKU_03   | Pos: (3, 1) | Hold: SKU_00   | Reward: -0.020
+      [Thought]: I am currently holding SKU_00, but the current order is SKU_03. I cannot pick up SKU_03 while holding another item. I need to place SKU_00 in an available slot before proceeding to the target location [1, 5]. I will move UP towards row 2 to find a suitable place to store SKU_00 in the hot zone (column 1).
+      [Action] : MOVE UP
+  --- Subtotal at step  20: fulfilled=4 | total_reward=+6.829 ---
+
+  [step  21] Order: SKU_03   | Pos: (3, 2) | Hold: SKU_00   | Reward: -0.020
+      [Thought]: I am currently holding SKU_00, but the current order is SKU_03. I cannot pick up SKU_03 while holding another item, and I cannot deliver SKU_00 because it is not the current order. I need to place SKU_00 in an empty slot first. I will move to the empty cell at [3, 2] to place it there, as it is in a high-demand zone (column 2).
+      [Action] : MOVE RIGHT
+
+  [step  22] Order: SKU_03   | Pos: (3, 2) | Hold: -        | Reward: -0.169
+      [Thought]: I am currently holding SKU_00, but the current order is SKU_03. I cannot pick up SKU_03 while holding another item, and I cannot deliver SKU_00 because it is not the current order. I need to place SKU_00 in an empty slot to free my hand. My current position [3, 2] is empty, so I will place SKU_00 there.
+      [Action] : PLACE (3, 2)
+
+  [step  23] Order: SKU_03   | Pos: (2, 2) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [3, 2]. The target item SKU_03 is at [1, 5]. I need to move UP to reach row 1 and RIGHT to reach column 5. I will start by moving UP.
+      [Action] : MOVE UP
+
+  [step  24] Order: SKU_03   | Pos: (1, 2) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [2, 2]. The target item SKU_03 is at [1, 5]. I need to move UP to row 1 and then RIGHT to column 5. First, I will move UP.
+      [Action] : MOVE UP
+
+  [step  25] Order: SKU_03   | Pos: (1, 3) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [1, 2]. The target item SKU_03 is at [1, 5]. I need to move RIGHT to reach column 5.
+      [Action] : MOVE RIGHT
+
+  [step  26] Order: SKU_03   | Pos: (1, 4) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [1, 3] and the target item SKU_03 is at [1, 5]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  27] Order: SKU_03   | Pos: (1, 5) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [1, 4]. The target item SKU_03 is at [1, 5]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  28] Order: SKU_03   | Pos: (1, 5) | Hold: SKU_03   | Reward: -0.019
+      [Thought]: I am at [1, 5], which is the target location for SKU_03. I am not holding any item, so I will pick up SKU_03.
+      [Action] : PICK
+
+  [step  29] Order: SKU_03   | Pos: (1, 4) | Hold: SKU_03   | Reward: -0.019
+      [Thought]: I am currently holding SKU_03, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (1, 5), so I must move LEFT to reach the dispatch area.
+      [Action] : MOVE LEFT
+
+  [step  30] Order: SKU_03   | Pos: (1, 3) | Hold: SKU_03   | Reward: -0.019
+      [Thought]: I am currently at [1, 4] and I am holding the target item SKU_03. To fulfill the order, I need to deliver it to the dispatch area in column 0 or 1. The most direct path is to move LEFT.
+      [Action] : MOVE LEFT
+
+  [step  31] Order: SKU_03   | Pos: (1, 2) | Hold: SKU_03   | Reward: -0.019
+      [Thought]: I am currently holding SKU_03, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (1, 3), so I will move LEFT towards the dispatch area.
+      [Action] : MOVE LEFT
+
+  [step  32] Order: SKU_03   | Pos: (1, 1) | Hold: SKU_03   | Reward: -0.019
+      [Thought]: I am currently holding SKU_03, which is the current order. I am at position (1, 2). To deliver the item, I need to be in column 0 or 1. I will move LEFT to reach column 1.
+      [Action] : MOVE LEFT
+
+  [step  33] Order: SKU_03   | Pos: (1, 1) | Hold: SKU_03   | Reward: +1.857
+      [Thought]: I am at [1, 1] and holding SKU_03, which is the current order. Since I am in column 1, I can deliver it now.
+      [Action] : DELIVER
+
+  [step  34] Order: SKU_02   | Pos: (1, 1) | Hold: -        | Reward: -0.166
+      [Thought]: I am currently holding SKU_03, but the current order is for SKU_02. I cannot pick up SKU_02 while holding another item, and I cannot deliver SKU_03 because it is not the current order. Therefore, I must place SKU_03 in an available slot to free my hand. I will place it at my current position [1, 1].
+      [Action] : PLACE (1, 1)
+
+  [step  35] Order: SKU_02   | Pos: (2, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [1,1]. The target item SKU_02 is at [7,1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  36] Order: SKU_02   | Pos: (3, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [2, 1]. The target item SKU_02 is at [7, 1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  37] Order: SKU_02   | Pos: (4, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [3, 1] and the target item SKU_02 is at [7, 1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  38] Order: SKU_02   | Pos: (5, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [4, 1]. The target item SKU_02 is at [7, 1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  39] Order: SKU_02   | Pos: (6, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [5, 1]. The target item SKU_02 is at [7, 1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  40] Order: SKU_02   | Pos: (7, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [6, 1] and the target item SKU_02 is at [7, 1]. I need to move DOWN to reach the target location.
+      [Action] : MOVE DOWN
+  --- Subtotal at step  40: fulfilled=5 | total_reward=+8.042 ---
+
+  [step  41] Order: SKU_02   | Pos: (7, 1) | Hold: SKU_02   | Reward: -0.017
+      [Thought]: I am at [7, 1], which is the target location for SKU_02. I am not holding any item, so I will pick up SKU_02.
+      [Action] : PICK
+
+  [step  42] Order: SKU_02   | Pos: (7, 1) | Hold: SKU_02   | Reward: +2.358
+      [Thought]: I am at [7, 1] and holding SKU_02, which is the current order. Since I am in column 1, I can deliver it now.
+      [Action] : DELIVER
+
+  [step  43] Order: SKU_08   | Pos: (7, 1) | Hold: -        | Reward: -0.166
+      [Thought]: I am currently holding SKU_02, but the current order is SKU_08. I cannot pick up SKU_08 while holding another item. I am at [7, 1], which is currently unoccupied, so I will place SKU_02 here to clear my inventory.
+      [Action] : PLACE (7, 1)
+
+  [step  44] Order: SKU_08   | Pos: (6, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [7, 1]. The target item SKU_08 is at [5, 1]. I need to move UP to reach row 5.
+      [Action] : MOVE UP
+
+  [step  45] Order: SKU_08   | Pos: (5, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [6, 1]. The target item SKU_08 is at [5, 1]. I need to move UP to reach the target location.
+      [Action] : MOVE UP
+
+  [step  46] Order: SKU_08   | Pos: (5, 1) | Hold: SKU_08   | Reward: -0.016
+      [Thought]: I am at [5, 1], which is the target location for SKU_08. I am not holding any item, so I will pick up SKU_08.
+      [Action] : PICK
+
+  [step  47] Order: SKU_08   | Pos: (5, 1) | Hold: SKU_08   | Reward: +2.359
+      [Thought]: I am at [5, 1] and holding SKU_08, which is the current order. Since I am in column 1, I am in the dispatch area and can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  48] Order: SKU_00   | Pos: (5, 1) | Hold: -        | Reward: -0.166
+      [Thought]: I am currently holding SKU_08, but the current order is SKU_00. I cannot pick up SKU_00 while holding another item. I need to place SKU_08 in an available slot to free my hands. I am at [5, 1], which is not occupied, so I will place SKU_08 there.
+      [Action] : PLACE (5, 1)
+
+  [step  49] Order: SKU_00   | Pos: (4, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [5, 1]. The target item SKU_00 is at [3, 2]. I need to move UP to reach row 3.
+      [Action] : MOVE UP
+
+  [step  50] Order: SKU_00   | Pos: (3, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [4, 1]. The target SKU_00 is at [3, 2]. I need to move UP to row 3 and then RIGHT to column 2 to reach the item.
+      [Action] : MOVE UP
+
+  [step  51] Order: SKU_00   | Pos: (3, 2) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [3, 1]. The target item SKU_00 is at [3, 2]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  52] Order: SKU_00   | Pos: (3, 2) | Hold: SKU_00   | Reward: -0.016
+      [Thought]: I am at [3, 2], which is the target location for SKU_00. I am not holding any item, so I will pick up SKU_00.
+      [Action] : PICK
+
+  [step  53] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: -0.016
+      [Thought]: I am at [3, 2] and holding SKU_00. To deliver it, I need to be in column 0 or 1. I will move LEFT to reach column 1.
+      [Action] : MOVE LEFT
+
+  [step  54] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: +2.234
+      [Thought]: I am at [3,1] and I am holding SKU_00, which is the current order. Since I am in column 1, I can perform the DELIVER action to fulfill the order.
+      [Action] : DELIVER
+
+  [step  55] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: +1.484
+      [Thought]: I am at [3,1] and I am holding SKU_00, which is the current order. Since I am in column 1, I can perform the DELIVER action to fulfill the order.
+      [Action] : DELIVER
+
+  [step  56] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: +1.484
+      [Thought]: I am currently holding SKU_00 and I am at position (3, 1). Since column 1 is part of the dispatch area, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  57] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: +1.485
+      [Thought]: I am at [3, 1] and holding SKU_00, which is the current order. Since I am in column 1, I can deliver it now.
+      [Action] : DELIVER
+
+  [step  58] Order: SKU_01   | Pos: (3, 2) | Hold: SKU_00   | Reward: -0.015
+      [Thought]: I am currently holding SKU_00, but the current order is SKU_01. I cannot pick up SKU_01 while holding another item. I need to place SKU_00 in an empty slot first. I am at [3, 1] and the cell [3, 2] is empty and on the way to the target [3, 3]. I will move RIGHT to [3, 2].
+      [Action] : MOVE RIGHT
+
+  [step  59] Order: SKU_01   | Pos: (3, 2) | Hold: -        | Reward: -0.165
+      [Thought]: I am holding SKU_00, but the current order is SKU_01. I cannot pick up SKU_01 while holding another item, and I cannot deliver SKU_00 because it is not the current order. I must first place SKU_00 in an available slot. I will place it at my current position [3, 2].
+      [Action] : PLACE (3, 2)
+
+  [step  60] Order: SKU_01   | Pos: (3, 3) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [3, 2] and the target item SKU_01 is at [3, 3]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+  --- Subtotal at step  60: fulfilled=11 | total_reward=+18.774 ---
+
+  [step  61] Order: SKU_01   | Pos: (3, 3) | Hold: SKU_01   | Reward: -0.016
+      [Thought]: I am at [3, 3], which is the target location for SKU_01. I am not holding any item, so I will pick up SKU_01.
+      [Action] : PICK
+
+  [step  62] Order: SKU_01   | Pos: (3, 2) | Hold: SKU_01   | Reward: -0.016
+      [Thought]: I am currently holding SKU_01, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (3, 3), so I will move LEFT towards the dispatch area.
+      [Action] : MOVE LEFT
+
+  [step  63] Order: SKU_01   | Pos: (3, 1) | Hold: SKU_01   | Reward: -0.016
+      [Thought]: I am at [3, 2] and holding SKU_01. To fulfill the order, I need to deliver it in column 0 or 1. I will move LEFT to reach column 1.
+      [Action] : MOVE LEFT
+
+  [step  64] Order: SKU_01   | Pos: (3, 1) | Hold: SKU_01   | Reward: +2.109
+      [Thought]: I am at [3, 1] and holding SKU_01, which is the current order. Since I am in column 1, I can deliver the item now.
+      [Action] : DELIVER
+
+  [step  65] Order: SKU_00   | Pos: (2, 1) | Hold: SKU_01   | Reward: -0.016
+      [Thought]: I am currently holding SKU_01, but the current order is SKU_00. I cannot pick up SKU_00 while holding another item. I need to place SKU_01 in an empty slot. I am at (3, 1), and (2, 1) is an empty cell. I will move to (2, 1) to place SKU_01 there.
+      [Action] : MOVE UP
+
+  [step  66] Order: SKU_00   | Pos: (2, 1) | Hold: -        | Reward: -0.165
+      [Thought]: I am currently holding SKU_01, but the current order is SKU_00. I cannot pick up SKU_00 while holding another item. I need to place SKU_01 in an empty slot to free my hand. Slot [2, 2] is currently empty and nearby.
+      [Action] : PLACE (2, 2)
+
+  [step  67] Order: SKU_00   | Pos: (3, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [2, 1]. The target item SKU_00 is at [3, 2]. I need to move DOWN to row 3 and then RIGHT to column 2 to reach the item.
+      [Action] : MOVE DOWN
+
+  [step  68] Order: SKU_00   | Pos: (3, 2) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [3, 1] and the target item SKU_00 is at [3, 2]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  69] Order: SKU_00   | Pos: (3, 2) | Hold: SKU_00   | Reward: -0.016
+      [Thought]: I am at [3, 2], which is the target location for SKU_00. I am not holding any item, so I will pick up SKU_00.
+      [Action] : PICK
+
+  [step  70] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: -0.016
+      [Thought]: I am at [3, 2] and holding SKU_00, which is the current order. I need to move to column 0 or 1 to deliver it. I will move LEFT to reach [3, 1].
+      [Action] : MOVE LEFT
+
+  [step  71] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: +2.234
+      [Thought]: I am at [3, 1] and holding SKU_00, which is the current order. Since I am in column 1, I can perform the DELIVER action immediately.
+      [Action] : DELIVER
+
+  [step  72] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: +1.484
+      [Thought]: I am at [3,1] and I am holding SKU_00, which is the current order. Since I am in column 1, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  73] Order: SKU_02   | Pos: (4, 1) | Hold: SKU_00   | Reward: -0.016
+      [Thought]: I am currently holding SKU_00, but the current order is SKU_02. I cannot pick up SKU_02 while holding another item. I need to place SKU_00 in an empty slot first. I am at [3, 1] and [4, 1] is empty, so I will move to [4, 1] to place SKU_00 there.
+      [Action] : MOVE DOWN
+
+  [step  74] Order: SKU_02   | Pos: (4, 1) | Hold: -        | Reward: -0.165
+      [Thought]: I am currently holding SKU_00, but the current order is for SKU_02. I cannot pick up another item while holding one. I need to place SKU_00 in a slot before I can proceed to retrieve SKU_02 at [7, 1]. I will place SKU_00 at my current position [4, 1], as it is not currently occupied by another item.
+      [Action] : PLACE (4, 1)
+
+  [step  75] Order: SKU_02   | Pos: (5, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [4, 1]. The target item SKU_02 is at [7, 1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  76] Order: SKU_02   | Pos: (6, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [5, 1]. The target item SKU_02 is at [7, 1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  77] Order: SKU_02   | Pos: (7, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [6, 1] and the target item SKU_02 is at [7, 1]. I need to move DOWN to reach the target location.
+      [Action] : MOVE DOWN
+
+  [step  78] Order: SKU_02   | Pos: (7, 1) | Hold: SKU_02   | Reward: -0.017
+      [Thought]: I am at [7, 1], which is the target location for SKU_02. I am not holding any item, so I will pick up SKU_02.
+      [Action] : PICK
+
+  [step  79] Order: SKU_02   | Pos: (7, 1) | Hold: SKU_02   | Reward: +2.359
+      [Thought]: I am at [7, 1] and holding SKU_02, which is the current order. Since I am in column 1, I am in the dispatch area and can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  80] Order: SKU_01   | Pos: (7, 1) | Hold: -        | Reward: -0.165
+      [Thought]: I am currently holding SKU_02, but the current order is SKU_01. I cannot pick up SKU_01 while holding another item. I need to place SKU_02 in an empty slot first. I am at [7, 1] and [7, 2] is currently empty, so I will place SKU_02 there.
+      [Action] : PLACE (7, 2)
+  --- Subtotal at step  80: fulfilled=15 | total_reward=+26.266 ---
+
+  [step  81] Order: SKU_01   | Pos: (6, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [7, 1]. The target item SKU_01 is at [2, 2]. I need to move UP to reach row 2.
+      [Action] : MOVE UP
+
+  [step  82] Order: SKU_01   | Pos: (5, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [6, 1]. The target item SKU_01 is at [2, 2]. I need to move UP to reach row 2.
+      [Action] : MOVE UP
+
+  [step  83] Order: SKU_01   | Pos: (4, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [5, 1]. The target item SKU_01 is at [2, 2]. I need to move UP to reach row 2.
+      [Action] : MOVE UP
+
+  [step  84] Order: SKU_01   | Pos: (3, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [4, 1]. The target item SKU_01 is at [2, 2]. I need to move UP to reach row 2.
+      [Action] : MOVE UP
+
+  [step  85] Order: SKU_01   | Pos: (2, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [3, 1]. The target SKU_01 is at [2, 2]. I need to move UP to reach row 2.
+      [Action] : MOVE UP
+
+  [step  86] Order: SKU_01   | Pos: (2, 2) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [2, 1] and the target item SKU_01 is at [2, 2]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  87] Order: SKU_01   | Pos: (2, 2) | Hold: SKU_01   | Reward: -0.017
+      [Thought]: I am at [2, 2], which is the target location for SKU_01. I am not holding any item, so I will pick up SKU_01.
+      [Action] : PICK
+
+  [step  88] Order: SKU_01   | Pos: (2, 1) | Hold: SKU_01   | Reward: -0.017
+      [Thought]: I am currently holding SKU_01, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at [2, 2], so I will move LEFT to [2, 1] to be in a position to deliver.
+      [Action] : MOVE LEFT
+
+  [step  89] Order: SKU_01   | Pos: (2, 1) | Hold: SKU_01   | Reward: +2.233
+      [Thought]: I am at [2,1] and I am holding SKU_01, which is the current order. Since I am in column 1, I can deliver the item now.
+      [Action] : DELIVER
+
+  [step  90] Order: SKU_00   | Pos: (2, 1) | Hold: -        | Reward: -0.166
+      [Thought]: I am holding SKU_01, but the current order is SKU_00. I cannot pick up SKU_00 while holding another item. I will place SKU_01 at my current position [2, 1] to free my hands so I can proceed to retrieve SKU_00.
+      [Action] : PLACE (2, 1)
+
+  [step  91] Order: SKU_00   | Pos: (3, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [2,1]. The target item SKU_00 is at [4,1]. I need to move DOWN to reach row 4.
+      [Action] : MOVE DOWN
+
+  [step  92] Order: SKU_00   | Pos: (4, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [3,1]. The target item SKU_00 is at [4,1]. I need to move DOWN to reach the target location.
+      [Action] : MOVE DOWN
+
+  [step  93] Order: SKU_00   | Pos: (4, 1) | Hold: SKU_00   | Reward: -0.017
+      [Thought]: I am at [4, 1], which is the target location for SKU_00. I am not holding any item, so I will pick up SKU_00.
+      [Action] : PICK
+
+  [step  94] Order: SKU_00   | Pos: (4, 1) | Hold: SKU_00   | Reward: +2.360
+      [Thought]: I am at [4, 1] and holding SKU_00, which is the current order. Since I am in column 1, I am in the dispatch area and can deliver the item.
+      [Action] : DELIVER
+
+  [step  95] Order: SKU_01   | Pos: (4, 1) | Hold: -        | Reward: -0.164
+      [Thought]: I am currently holding SKU_00, but the current order is SKU_01. I cannot pick up SKU_01 while holding another item, and I cannot deliver SKU_00 because it is not the current order. I need to place SKU_00 in an available slot to free my hands. I am at [4, 1], which is not occupied and is close to the dispatch area, making it a strategic location for the highly demanded SKU_00.
+      [Action] : PLACE (4, 1)
+
+  [step  96] Order: SKU_01   | Pos: (3, 1) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [4,1]. The target item SKU_01 is at [2,1]. I need to move UP to reach row 2.
+      [Action] : MOVE UP
+
+  [step  97] Order: SKU_01   | Pos: (2, 1) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [3, 1] and the target item SKU_01 is at [2, 1]. I need to move UP to reach the target location.
+      [Action] : MOVE UP
+
+  [step  98] Order: SKU_01   | Pos: (2, 1) | Hold: SKU_01   | Reward: -0.016
+      [Thought]: I am at [2, 1], which is the target location for SKU_01. I am not holding any item, so I will pick up SKU_01.
+      [Action] : PICK
+
+  [step  99] Order: SKU_01   | Pos: (2, 1) | Hold: SKU_01   | Reward: +2.360
+      [Thought]: I am at [2,1] and I am holding SKU_01, which is the current order. Since I am in column 1, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step 100] Order: SKU_04   | Pos: (2, 1) | Hold: -        | Reward: -0.163
+      [Thought]: I am currently holding SKU_01, but the current order is SKU_04. I cannot pick up another item while holding one, and I cannot deliver SKU_01 because it is not the current order. I need to place SKU_01 in an available slot. My current position [2, 1] is not occupied, so I will place SKU_01 there.
+      [Action] : PLACE (2, 1)
+  --- Subtotal at step 100: fulfilled=18 | total_reward=+32.513 ---
+
+  RESULT: score=0.8592 | fulfilled=18/19 | reward=32.51
+
+==================================================
+  Task: SHIFTING_DEMAND
+==================================================
+
+  [step   1] Order: SKU_02   | Pos: (5, 1) | Hold: -        | Reward: -0.020
+      [Thought]: I am at [4, 1]. The target item SKU_02 is at [7, 2]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step   2] Order: SKU_02   | Pos: (6, 1) | Hold: -        | Reward: -0.020
+      [Thought]: I am at [5, 1]. The target item SKU_02 is at [7, 2]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step   3] Order: SKU_02   | Pos: (7, 1) | Hold: -        | Reward: -0.020
+      [Thought]: I am at [6, 1]. The target SKU_02 is at [7, 2]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step   4] Order: SKU_02   | Pos: (7, 2) | Hold: -        | Reward: -0.020
+      [Thought]: I am at [7, 1]. The target item SKU_02 is at [7, 2]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step   5] Order: SKU_02   | Pos: (7, 2) | Hold: SKU_02   | Reward: -0.020
+      [Thought]: I am at [7, 2], which is the target location for SKU_02. I am not holding any item, so I should pick up SKU_02.
+      [Action] : PICK
+
+  [step   6] Order: SKU_02   | Pos: (7, 1) | Hold: SKU_02   | Reward: -0.020
+      [Thought]: I am at [7, 2] and holding SKU_02. To fulfill the order, I need to deliver it to the dispatch area (column 0 or 1). I will move LEFT to reach column 1.
+      [Action] : MOVE LEFT
+
+  [step   7] Order: SKU_02   | Pos: (7, 1) | Hold: SKU_02   | Reward: +2.231
+      [Thought]: I am at [7, 1] and holding SKU_02, which is the current order. Since I am in column 1, I can deliver it now.
+      [Action] : DELIVER
+
+  [step   8] Order: SKU_00   | Pos: (7, 1) | Hold: -        | Reward: -0.169
+      [Thought]: I am currently holding SKU_02, but the current order is SKU_00. I cannot pick up SKU_00 while holding another item, and I cannot deliver SKU_02 because it is not the current order. I must first place SKU_02 in an available slot. I will place it at my current position [7, 1] to clear my hands.
+      [Action] : PLACE (7, 1)
+
+  [step   9] Order: SKU_00   | Pos: (6, 1) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [7, 1]. The target item SKU_00 is at [4, 3]. I need to move UP to reach row 4.
+      [Action] : MOVE UP
+
+  [step  10] Order: SKU_00   | Pos: (5, 1) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [6, 1]. The target item SKU_00 is at [4, 3]. I need to move UP to reach row 4.
+      [Action] : MOVE UP
+
+  [step  11] Order: SKU_00   | Pos: (4, 1) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [5, 1]. The target item SKU_00 is at [4, 3]. I need to move UP to reach row 4.
+      [Action] : MOVE UP
+
+  [step  12] Order: SKU_00   | Pos: (4, 2) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [4, 1]. The target item SKU_00 is at [4, 3]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  13] Order: SKU_00   | Pos: (4, 3) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [4, 2]. The target item SKU_00 is at [4, 3]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  14] Order: SKU_00   | Pos: (4, 3) | Hold: SKU_00   | Reward: -0.020
+      [Thought]: I am at [4, 3], which is the target location for SKU_00. I am not holding any item, so I will pick up SKU_00.
+      [Action] : PICK
+
+  [step  15] Order: SKU_00   | Pos: (4, 2) | Hold: SKU_00   | Reward: -0.020
+      [Thought]: I am currently holding SKU_00, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (4, 3), so I will move LEFT towards the dispatch area.
+      [Action] : MOVE LEFT
+
+  [step  16] Order: SKU_00   | Pos: (4, 1) | Hold: SKU_00   | Reward: -0.020
+      [Thought]: I am at [4, 2] and holding SKU_00. To deliver it, I need to be in column 0 or 1. I will move LEFT to reach column 1.
+      [Action] : MOVE LEFT
+
+  [step  17] Order: SKU_00   | Pos: (4, 1) | Hold: SKU_00   | Reward: +2.105
+      [Thought]: I am at (4, 1) and holding SKU_00, which is the current order. Since I am in column 1, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  18] Order: SKU_00   | Pos: (4, 1) | Hold: SKU_00   | Reward: +1.480
+      [Thought]: I am at [4,1] and I am holding SKU_00, which is the current order. Since I am in column 1, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  19] Order: SKU_00   | Pos: (4, 1) | Hold: SKU_00   | Reward: +1.480
+      [Thought]: I am at [4,1] and I am holding SKU_00, which is the current order. Since I am in column 1, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  20] Order: SKU_03   | Pos: (3, 1) | Hold: SKU_00   | Reward: -0.020
+      [Thought]: I am currently holding SKU_00, but the current order is SKU_03. I cannot pick up SKU_03 while holding another item. I need to place SKU_00 in an available slot before proceeding to the target location [1, 5]. I will move UP towards row 2 to find a suitable place to store SKU_00 in the hot zone (column 1).
+      [Action] : MOVE UP
+  --- Subtotal at step  20: fulfilled=4 | total_reward=+6.829 ---
+
+  [step  21] Order: SKU_03   | Pos: (3, 2) | Hold: SKU_00   | Reward: -0.020
+      [Thought]: I am currently holding SKU_00, but the current order is SKU_03. I cannot pick up SKU_03 while holding another item, and I cannot deliver SKU_00 because it is not the current order. I need to place SKU_00 in an empty slot first. I will move to the empty cell at [3, 2] to place it there, as it is in a high-demand zone (column 2).
+      [Action] : MOVE RIGHT
+
+  [step  22] Order: SKU_03   | Pos: (3, 2) | Hold: -        | Reward: -0.169
+      [Thought]: I am currently holding SKU_00, but the current order is SKU_03. I cannot pick up SKU_03 while holding another item, and I cannot deliver SKU_00 because it is not the current order. I need to place SKU_00 in an empty slot to free my hand. My current position [3, 2] is empty, so I will place SKU_00 there.
+      [Action] : PLACE (3, 2)
+
+  [step  23] Order: SKU_03   | Pos: (2, 2) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [3, 2]. The target item SKU_03 is at [1, 5]. I need to move UP to reach row 1 and RIGHT to reach column 5. I will start by moving UP.
+      [Action] : MOVE UP
+
+  [step  24] Order: SKU_03   | Pos: (1, 2) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [2, 2]. The target item SKU_03 is at [1, 5]. I need to move UP to row 1 and then RIGHT to column 5. First, I will move UP.
+      [Action] : MOVE UP
+
+  [step  25] Order: SKU_03   | Pos: (1, 3) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [1, 2]. The target item SKU_03 is at [1, 5]. I need to move RIGHT to reach column 5.
+      [Action] : MOVE RIGHT
+
+  [step  26] Order: SKU_03   | Pos: (1, 4) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [1, 3] and the target item SKU_03 is at [1, 5]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  27] Order: SKU_03   | Pos: (1, 5) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [1, 4]. The target item SKU_03 is at [1, 5]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  28] Order: SKU_03   | Pos: (1, 5) | Hold: SKU_03   | Reward: -0.019
+      [Thought]: I am at [1, 5], which is the target location for SKU_03. I am not holding any item, so I will pick up SKU_03.
+      [Action] : PICK
+
+  [step  29] Order: SKU_03   | Pos: (1, 4) | Hold: SKU_03   | Reward: -0.019
+      [Thought]: I am currently holding SKU_03, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (1, 5), so I must move LEFT to reach the dispatch area.
+      [Action] : MOVE LEFT
+
+  [step  30] Order: SKU_03   | Pos: (1, 3) | Hold: SKU_03   | Reward: -0.019
+      [Thought]: I am currently at [1, 4] and I am holding the target item SKU_03. To fulfill the order, I need to deliver it to the dispatch area in column 0 or 1. The most direct path is to move LEFT.
+      [Action] : MOVE LEFT
+
+  [step  31] Order: SKU_03   | Pos: (1, 2) | Hold: SKU_03   | Reward: -0.019
+      [Thought]: I am currently holding SKU_03, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (1, 3), so I will move LEFT towards the dispatch area.
+      [Action] : MOVE LEFT
+
+  [step  32] Order: SKU_03   | Pos: (1, 1) | Hold: SKU_03   | Reward: -0.019
+      [Thought]: I am currently holding SKU_03, which is the current order. I am at position (1, 2). To deliver the item, I need to be in column 0 or 1. I will move LEFT to reach column 1.
+      [Action] : MOVE LEFT
+
+  [step  33] Order: SKU_03   | Pos: (1, 1) | Hold: SKU_03   | Reward: +1.857
+      [Thought]: I am at [1, 1] and holding SKU_03, which is the current order. Since I am in column 1, I can deliver it now.
+      [Action] : DELIVER
+
+  [step  34] Order: SKU_02   | Pos: (1, 1) | Hold: -        | Reward: -0.166
+      [Thought]: I am currently holding SKU_03, but the current order is for SKU_02. I cannot pick up SKU_02 while holding another item, and I cannot deliver SKU_03 because it is not the current order. Therefore, I must place SKU_03 in an available slot to free my hand. I will place it at my current position [1, 1].
+      [Action] : PLACE (1, 1)
+
+  [step  35] Order: SKU_02   | Pos: (2, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [1,1]. The target item SKU_02 is at [7,1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  36] Order: SKU_02   | Pos: (3, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [2, 1]. The target item SKU_02 is at [7, 1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  37] Order: SKU_02   | Pos: (4, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [3, 1] and the target item SKU_02 is at [7, 1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  38] Order: SKU_02   | Pos: (5, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [4, 1]. The target item SKU_02 is at [7, 1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  39] Order: SKU_02   | Pos: (6, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [5, 1]. The target item SKU_02 is at [7, 1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  40] Order: SKU_02   | Pos: (7, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [6, 1] and the target item SKU_02 is at [7, 1]. I need to move DOWN to reach the target location.
+      [Action] : MOVE DOWN
+  --- Subtotal at step  40: fulfilled=5 | total_reward=+8.042 ---
+
+  [step  41] Order: SKU_02   | Pos: (7, 1) | Hold: SKU_02   | Reward: -0.017
+      [Thought]: I am at [7, 1], which is the target location for SKU_02. I am not holding any item, so I will pick up SKU_02.
+      [Action] : PICK
+
+  [step  42] Order: SKU_02   | Pos: (7, 1) | Hold: SKU_02   | Reward: +2.358
+      [Thought]: I am at [7, 1] and holding SKU_02, which is the current order. Since I am in column 1, I can deliver it now.
+      [Action] : DELIVER
+
+  [step  43] Order: SKU_08   | Pos: (7, 1) | Hold: -        | Reward: -0.166
+      [Thought]: I am currently holding SKU_02, but the current order is SKU_08. I cannot pick up SKU_08 while holding another item. I am at [7, 1], which is currently unoccupied, so I will place SKU_02 here to clear my inventory.
+      [Action] : PLACE (7, 1)
+
+  [step  44] Order: SKU_08   | Pos: (6, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [7, 1]. The target item SKU_08 is at [5, 1]. I need to move UP to reach row 5.
+      [Action] : MOVE UP
+
+  [step  45] Order: SKU_08   | Pos: (5, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [6, 1]. The target item SKU_08 is at [5, 1]. I need to move UP to reach the target location.
+      [Action] : MOVE UP
+
+  [step  46] Order: SKU_08   | Pos: (5, 1) | Hold: SKU_08   | Reward: -0.016
+      [Thought]: I am at [5, 1], which is the target location for SKU_08. I am not holding any item, so I will pick up SKU_08.
+      [Action] : PICK
+
+  [step  47] Order: SKU_08   | Pos: (5, 1) | Hold: SKU_08   | Reward: +2.359
+      [Thought]: I am at [5, 1] and holding SKU_08, which is the current order. Since I am in column 1, I am in the dispatch area and can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  48] Order: SKU_00   | Pos: (5, 1) | Hold: -        | Reward: -0.166
+      [Thought]: I am currently holding SKU_08, but the current order is SKU_00. I cannot pick up SKU_00 while holding another item. I need to place SKU_08 in an available slot to free my hands. I am at [5, 1], which is not occupied, so I will place SKU_08 there.
+      [Action] : PLACE (5, 1)
+
+  [step  49] Order: SKU_00   | Pos: (4, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [5, 1]. The target item SKU_00 is at [3, 2]. I need to move UP to reach row 3.
+      [Action] : MOVE UP
+
+  [step  50] Order: SKU_00   | Pos: (3, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [4, 1]. The target SKU_00 is at [3, 2]. I need to move UP to row 3 and then RIGHT to column 2 to reach the item.
+      [Action] : MOVE UP
+
+  [step  51] Order: SKU_00   | Pos: (3, 2) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [3, 1]. The target item SKU_00 is at [3, 2]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  52] Order: SKU_00   | Pos: (3, 2) | Hold: SKU_00   | Reward: -0.016
+      [Thought]: I am at [3, 2], which is the target location for SKU_00. I am not holding any item, so I will pick up SKU_00.
+      [Action] : PICK
+
+  [step  53] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: -0.016
+      [Thought]: I am at [3, 2] and holding SKU_00. To deliver it, I need to be in column 0 or 1. I will move LEFT to reach column 1.
+      [Action] : MOVE LEFT
+
+  [step  54] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: +2.234
+      [Thought]: I am at [3,1] and I am holding SKU_00, which is the current order. Since I am in column 1, I can perform the DELIVER action to fulfill the order.
+      [Action] : DELIVER
+
+  [step  55] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: +1.484
+      [Thought]: I am at [3,1] and I am holding SKU_00, which is the current order. Since I am in column 1, I can perform the DELIVER action to fulfill the order.
+      [Action] : DELIVER
+
+  [step  56] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: +1.484
+      [Thought]: I am currently holding SKU_00 and I am at position (3, 1). Since column 1 is part of the dispatch area, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  57] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: +1.485
+      [Thought]: I am at [3, 1] and holding SKU_00, which is the current order. Since I am in column 1, I can deliver it now.
+      [Action] : DELIVER
+
+  [step  58] Order: SKU_01   | Pos: (3, 2) | Hold: SKU_00   | Reward: -0.015
+      [Thought]: I am currently holding SKU_00, but the current order is SKU_01. I cannot pick up SKU_01 while holding another item. I need to place SKU_00 in an empty slot first. I am at [3, 1] and the cell [3, 2] is empty and on the way to the target [3, 3]. I will move RIGHT to [3, 2].
+      [Action] : MOVE RIGHT
+
+  [step  59] Order: SKU_01   | Pos: (3, 2) | Hold: -        | Reward: -0.165
+      [Thought]: I am holding SKU_00, but the current order is SKU_01. I cannot pick up SKU_01 while holding another item, and I cannot deliver SKU_00 because it is not the current order. I must first place SKU_00 in an available slot. I will place it at my current position [3, 2].
+      [Action] : PLACE (3, 2)
+
+  [step  60] Order: SKU_01   | Pos: (3, 3) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [3, 2] and the target item SKU_01 is at [3, 3]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+  --- Subtotal at step  60: fulfilled=11 | total_reward=+18.774 ---
+
+  [step  61] Order: SKU_01   | Pos: (3, 3) | Hold: SKU_01   | Reward: -0.016
+      [Thought]: I am at [3, 3], which is the target location for SKU_01. I am not holding any item, so I will pick up SKU_01.
+      [Action] : PICK
+
+  [step  62] Order: SKU_01   | Pos: (3, 2) | Hold: SKU_01   | Reward: -0.016
+      [Thought]: I am currently holding SKU_01, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (3, 3), so I will move LEFT towards the dispatch area.
+      [Action] : MOVE LEFT
+
+  [step  63] Order: SKU_01   | Pos: (3, 1) | Hold: SKU_01   | Reward: -0.016
+      [Thought]: I am at [3, 2] and holding SKU_01. To fulfill the order, I need to deliver it in column 0 or 1. I will move LEFT to reach column 1.
+      [Action] : MOVE LEFT
+
+  [step  64] Order: SKU_01   | Pos: (3, 1) | Hold: SKU_01   | Reward: +2.109
+      [Thought]: I am at [3, 1] and holding SKU_01, which is the current order. Since I am in column 1, I can deliver the item now.
+      [Action] : DELIVER
+
+  [step  65] Order: SKU_00   | Pos: (2, 1) | Hold: SKU_01   | Reward: -0.016
+      [Thought]: I am currently holding SKU_01, but the current order is SKU_00. I cannot pick up SKU_00 while holding another item. I need to place SKU_01 in an empty slot. I am at (3, 1), and (2, 1) is an empty cell. I will move to (2, 1) to place SKU_01 there.
+      [Action] : MOVE UP
+
+  [step  66] Order: SKU_00   | Pos: (2, 1) | Hold: -        | Reward: -0.165
+      [Thought]: I am currently holding SKU_01, but the current order is SKU_00. I cannot pick up SKU_00 while holding another item. I need to place SKU_01 in an empty slot to free my hand. Slot [2, 2] is currently empty and nearby.
+      [Action] : PLACE (2, 2)
+
+  [step  67] Order: SKU_00   | Pos: (3, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [2, 1]. The target item SKU_00 is at [3, 2]. I need to move DOWN to row 3 and then RIGHT to column 2 to reach the item.
+      [Action] : MOVE DOWN
+
+  [step  68] Order: SKU_00   | Pos: (3, 2) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [3, 1]. The target item SKU_00 is at [3, 2]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  69] Order: SKU_00   | Pos: (3, 2) | Hold: SKU_00   | Reward: -0.016
+      [Thought]: I am at [3, 2], which is the target location for SKU_00. I am not holding any item, so I will pick up SKU_00.
+      [Action] : PICK
+
+  [step  70] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: -0.016
+      [Thought]: I am currently holding SKU_00, which is the current order. I am at position (3, 2). To deliver the item, I need to be in column 0 or 1. I will move LEFT to reach column 1.
+      [Action] : MOVE LEFT
+
+  [step  71] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: +2.235
+      [Thought]: I am at [3,1] and I am holding SKU_00, which is the current order. Since I am in column 1, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  72] Order: SKU_07   | Pos: (3, 1) | Hold: -        | Reward: -0.164
+      [Thought]: I am currently holding SKU_00, but the current order is SKU_07. I cannot pick up another item while holding one. I need to place SKU_00 in an empty slot first. Since SKU_00 is highly demanded, I will place it in a hot zone near the dispatch area. Checking the occupied cells, [2, 1] is empty and close to my current position (3, 1).
+      [Action] : PLACE (2, 1)
+
+  [step  73] Order: SKU_07   | Pos: (4, 1) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [3, 1]. The target item SKU_07 is at [7, 6]. I need to move DOWN to reach row 7 and RIGHT to reach column 6. I will start by moving DOWN.
+      [Action] : MOVE DOWN
+
+  [step  74] Order: SKU_07   | Pos: (5, 1) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [4, 1]. The target item SKU_07 is at [7, 6]. I need to move DOWN to reach row 7 and RIGHT to reach column 6. I will start by moving DOWN.
+      [Action] : MOVE DOWN
+
+  [step  75] Order: SKU_07   | Pos: (6, 1) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [5, 1]. The target item SKU_07 is at [7, 6]. I need to move DOWN to reach row 7 and then RIGHT to reach column 6.
+      [Action] : MOVE DOWN
+
+  [step  76] Order: SKU_07   | Pos: (7, 1) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [6, 1]. The target item SKU_07 is at [7, 6]. I need to move DOWN to reach row 7 and then move RIGHT to reach column 6.
+      [Action] : MOVE DOWN
+
+  [step  77] Order: SKU_07   | Pos: (7, 2) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [7,1]. The target item SKU_07 is at [7,6]. I am already in the correct row, so I need to move RIGHT to reach column 6.
+      [Action] : MOVE RIGHT
+
+  [step  78] Order: SKU_07   | Pos: (7, 3) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [7, 2]. The target item SKU_07 is at [7, 6]. I am already in the correct row, so I need to move RIGHT to reach column 6.
+      [Action] : MOVE RIGHT
+
+  [step  79] Order: SKU_07   | Pos: (7, 4) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [7, 3]. The target item SKU_07 is at [7, 6]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  80] Order: SKU_07   | Pos: (7, 5) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [7, 4]. The target item SKU_07 is at [7, 6]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+  --- Subtotal at step  80: fulfilled=13 | total_reward=+22.557 ---
+
+  [step  81] Order: SKU_07   | Pos: (7, 6) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [7, 5]. The target item SKU_07 is at [7, 6]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  82] Order: SKU_07   | Pos: (7, 6) | Hold: SKU_07   | Reward: -0.015
+      [Thought]: I am at [7, 6], and the target item SKU_07 is also at [7, 6]. I should pick it up.
+      [Action] : PICK
+
+  [step  83] Order: SKU_07   | Pos: (7, 5) | Hold: SKU_07   | Reward: -0.015
+      [Thought]: I am currently holding the target item SKU_07 at position (7, 6). To fulfill the order, I need to deliver it to the dispatch area (column 0 or 1). I will move LEFT towards column 0.
+      [Action] : MOVE LEFT
+
+  [step  84] Order: SKU_07   | Pos: (7, 4) | Hold: SKU_07   | Reward: -0.015
+      [Thought]: I am currently holding SKU_07, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (7, 5), so I will move LEFT towards the dispatch area.
+      [Action] : MOVE LEFT
+
+  [step  85] Order: SKU_07   | Pos: (7, 3) | Hold: SKU_07   | Reward: -0.015
+      [Thought]: I am currently holding SKU_07, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (7, 4), so I will move LEFT towards the dispatch area.
+      [Action] : MOVE LEFT
+
+  [step  86] Order: SKU_07   | Pos: (7, 2) | Hold: SKU_07   | Reward: -0.015
+      [Thought]: I am currently holding SKU_07, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (7, 3), so I will move LEFT towards the dispatch area.
+      [Action] : MOVE LEFT
+
+  [step  87] Order: SKU_07   | Pos: (7, 1) | Hold: SKU_07   | Reward: -0.015
+      [Thought]: I am at [7, 2] and holding SKU_07. To fulfill the order, I need to deliver it in column 0 or 1. I will move LEFT to reach column 1.
+      [Action] : MOVE LEFT
+
+  [step  88] Order: SKU_07   | Pos: (7, 1) | Hold: SKU_07   | Reward: +1.734
+      [Thought]: I am at [7,1] and I am holding SKU_07, which is the current order. Since I am in column 1, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  89] Order: SKU_07   | Pos: (7, 1) | Hold: SKU_07   | Reward: +1.484
+      [Thought]: I am at [7,1] and I am holding SKU_07, which is the current order. Since I am in column 1, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  90] Order: SKU_07   | Pos: (7, 1) | Hold: SKU_07   | Reward: +1.485
+      [Thought]: I am at [7,1] and I am holding SKU_07, which is the current order. Since I am in column 1, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  91] Order: SKU_18   | Pos: (7, 1) | Hold: -        | Reward: -0.164
+      [Thought]: I am currently holding SKU_07, but the current order is SKU_18. I cannot pick up another item while holding one, and I cannot deliver SKU_07 because it is not the current order. I need to place SKU_07 in an empty slot. I am at [7, 1], and [7, 2] is currently empty, so I will place SKU_07 there.
+      [Action] : PLACE (7, 2)
+
+  [step  92] Order: SKU_18   | Pos: (6, 1) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [7, 1]. The target SKU_18 is at [6, 5]. I need to move UP to row 6 and then RIGHT to column 5 to pick up the item.
+      [Action] : MOVE UP
+
+  [step  93] Order: SKU_18   | Pos: (6, 2) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [6, 1]. The target item SKU_18 is at [6, 5]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  94] Order: SKU_18   | Pos: (6, 3) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [6, 2]. The target item SKU_18 is at [6, 5]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  95] Order: SKU_18   | Pos: (6, 4) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [6, 3] and the target item SKU_18 is at [6, 5]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  96] Order: SKU_18   | Pos: (6, 5) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [6, 4]. The target item SKU_18 is at [6, 5]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  97] Order: SKU_18   | Pos: (6, 5) | Hold: SKU_18   | Reward: -0.015
+      [Thought]: I am at [6, 5], which is the target location for SKU_18. I am not holding any item, so I will pick up SKU_18.
+      [Action] : PICK
+
+  [step  98] Order: SKU_18   | Pos: (6, 4) | Hold: SKU_18   | Reward: -0.015
+      [Thought]: I am currently holding SKU_18, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (6, 5), so I must move LEFT to reach the dispatch area.
+      [Action] : MOVE LEFT
+
+  [step  99] Order: SKU_18   | Pos: (6, 3) | Hold: SKU_18   | Reward: -0.015
+      [Thought]: I am currently holding SKU_18, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (6, 4), so I will move LEFT towards the dispatch area.
+      [Action] : MOVE LEFT
+
+  [step 100] Order: SKU_18   | Pos: (6, 2) | Hold: SKU_18   | Reward: -0.015
+      [Thought]: I am currently holding SKU_18, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (6, 3), so I will move LEFT towards the dispatch area.
+      [Action] : MOVE LEFT
+  --- Subtotal at step 100: fulfilled=16 | total_reward=+26.860 ---
+
+  RESULT: score=0.2250 | fulfilled=16/17 | reward=26.86
+
+==================================================
+  Task: CONSTRAINED_HOT_ZONE
+==================================================
+
+  [step   1] Order: SKU_02   | Pos: (5, 1) | Hold: -        | Reward: -0.020
+      [Thought]: I am at [4, 1]. The target item SKU_02 is at [7, 2]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step   2] Order: SKU_02   | Pos: (6, 1) | Hold: -        | Reward: -0.020
+      [Thought]: I am at [5, 1]. The target item SKU_02 is at [7, 2]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step   3] Order: SKU_02   | Pos: (7, 1) | Hold: -        | Reward: -0.020
+      [Thought]: I am at [6, 1]. The target SKU_02 is at [7, 2]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step   4] Order: SKU_02   | Pos: (7, 2) | Hold: -        | Reward: -0.020
+      [Thought]: I am at [7, 1]. The target item SKU_02 is at [7, 2]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step   5] Order: SKU_02   | Pos: (7, 2) | Hold: SKU_02   | Reward: -0.020
+      [Thought]: I am at [7, 2], which is the target location for SKU_02. I am not holding any item, so I should pick up SKU_02.
+      [Action] : PICK
+
+  [step   6] Order: SKU_02   | Pos: (7, 1) | Hold: SKU_02   | Reward: -0.020
+      [Thought]: I am at [7, 2] and holding SKU_02. To fulfill the order, I need to deliver it to the dispatch area (column 0 or 1). I will move LEFT to reach column 1.
+      [Action] : MOVE LEFT
+
+  [step   7] Order: SKU_02   | Pos: (7, 1) | Hold: SKU_02   | Reward: +2.231
+      [Thought]: I am at [7, 1] and holding SKU_02, which is the current order. Since I am in column 1, I can deliver it now.
+      [Action] : DELIVER
+
+  [step   8] Order: SKU_00   | Pos: (7, 1) | Hold: -        | Reward: -0.169
+      [Thought]: I am currently holding SKU_02, but the current order is SKU_00. I cannot pick up SKU_00 while holding another item, and I cannot deliver SKU_02 because it is not the current order. I must first place SKU_02 in an available slot. I will place it at my current position [7, 1] to clear my hands.
+      [Action] : PLACE (7, 1)
+
+  [step   9] Order: SKU_00   | Pos: (6, 1) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [7, 1]. The target item SKU_00 is at [4, 3]. I need to move UP to reach row 4.
+      [Action] : MOVE UP
+
+  [step  10] Order: SKU_00   | Pos: (5, 1) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [6, 1]. The target item SKU_00 is at [4, 3]. I need to move UP to reach row 4.
+      [Action] : MOVE UP
+
+  [step  11] Order: SKU_00   | Pos: (4, 1) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [5, 1]. The target item SKU_00 is at [4, 3]. I need to move UP to reach row 4.
+      [Action] : MOVE UP
+
+  [step  12] Order: SKU_00   | Pos: (4, 2) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [4, 1]. The target item SKU_00 is at [4, 3]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  13] Order: SKU_00   | Pos: (4, 3) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [4, 2]. The target item SKU_00 is at [4, 3]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  14] Order: SKU_00   | Pos: (4, 3) | Hold: SKU_00   | Reward: -0.020
+      [Thought]: I am at [4, 3], which is the target location for SKU_00. I am not holding any item, so I will pick up SKU_00.
+      [Action] : PICK
+
+  [step  15] Order: SKU_00   | Pos: (4, 2) | Hold: SKU_00   | Reward: -0.020
+      [Thought]: I am currently holding SKU_00, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (4, 3), so I will move LEFT towards the dispatch area.
+      [Action] : MOVE LEFT
+
+  [step  16] Order: SKU_00   | Pos: (4, 1) | Hold: SKU_00   | Reward: -0.020
+      [Thought]: I am at [4, 2] and holding SKU_00. To deliver it, I need to be in column 0 or 1. I will move LEFT to reach column 1.
+      [Action] : MOVE LEFT
+
+  [step  17] Order: SKU_00   | Pos: (4, 1) | Hold: SKU_00   | Reward: +2.105
+      [Thought]: I am at (4, 1) and holding SKU_00, which is the current order. Since I am in column 1, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  18] Order: SKU_00   | Pos: (4, 1) | Hold: SKU_00   | Reward: +1.480
+      [Thought]: I am at [4,1] and I am holding SKU_00, which is the current order. Since I am in column 1, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  19] Order: SKU_00   | Pos: (4, 1) | Hold: SKU_00   | Reward: +1.480
+      [Thought]: I am at [4,1] and I am holding SKU_00, which is the current order. Since I am in column 1, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  20] Order: SKU_03   | Pos: (3, 1) | Hold: SKU_00   | Reward: -0.020
+      [Thought]: I am currently holding SKU_00, but the current order is SKU_03. I cannot pick up SKU_03 while holding another item. I need to place SKU_00 in an available slot before proceeding to the target location [1, 5]. I will move UP towards row 2 to find a suitable place to store SKU_00 in the hot zone (column 1).
+      [Action] : MOVE UP
+  --- Subtotal at step  20: fulfilled=4 | total_reward=+6.829 ---
+
+  [step  21] Order: SKU_03   | Pos: (3, 2) | Hold: SKU_00   | Reward: -0.020
+      [Thought]: I am currently holding SKU_00, but the current order is SKU_03. I cannot pick up SKU_03 while holding another item, and I cannot deliver SKU_00 because it is not the current order. I need to place SKU_00 in an empty slot first. I will move to the empty cell at [3, 2] to place it there, as it is in a high-demand zone (column 2).
+      [Action] : MOVE RIGHT
+
+  [step  22] Order: SKU_03   | Pos: (3, 2) | Hold: -        | Reward: -0.169
+      [Thought]: I am currently holding SKU_00, but the current order is SKU_03. I cannot pick up SKU_03 while holding another item, and I cannot deliver SKU_00 because it is not the current order. I need to place SKU_00 in an empty slot to free my hand. My current position [3, 2] is empty, so I will place SKU_00 there.
+      [Action] : PLACE (3, 2)
+
+  [step  23] Order: SKU_03   | Pos: (2, 2) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [3, 2]. The target item SKU_03 is at [1, 5]. I need to move UP to reach row 1 and RIGHT to reach column 5. I will start by moving UP.
+      [Action] : MOVE UP
+
+  [step  24] Order: SKU_03   | Pos: (1, 2) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [2, 2]. The target item SKU_03 is at [1, 5]. I need to move UP to row 1 and then RIGHT to column 5. First, I will move UP.
+      [Action] : MOVE UP
+
+  [step  25] Order: SKU_03   | Pos: (1, 3) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [1, 2]. The target item SKU_03 is at [1, 5]. I need to move RIGHT to reach column 5.
+      [Action] : MOVE RIGHT
+
+  [step  26] Order: SKU_03   | Pos: (1, 4) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [1, 3] and the target item SKU_03 is at [1, 5]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  27] Order: SKU_03   | Pos: (1, 5) | Hold: -        | Reward: -0.019
+      [Thought]: I am at [1, 4]. The target item SKU_03 is at [1, 5]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  28] Order: SKU_03   | Pos: (1, 5) | Hold: SKU_03   | Reward: -0.019
+      [Thought]: I am at [1, 5], which is the target location for SKU_03. I am not holding any item, so I will pick up SKU_03.
+      [Action] : PICK
+
+  [step  29] Order: SKU_03   | Pos: (1, 4) | Hold: SKU_03   | Reward: -0.019
+      [Thought]: I am currently holding SKU_03, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (1, 5), so I must move LEFT to reach the dispatch area.
+      [Action] : MOVE LEFT
+
+  [step  30] Order: SKU_03   | Pos: (1, 3) | Hold: SKU_03   | Reward: -0.019
+      [Thought]: I am currently at [1, 4] and I am holding the target item SKU_03. To fulfill the order, I need to deliver it to the dispatch area in column 0 or 1. The most direct path is to move LEFT.
+      [Action] : MOVE LEFT
+
+  [step  31] Order: SKU_03   | Pos: (1, 2) | Hold: SKU_03   | Reward: -0.019
+      [Thought]: I am currently holding SKU_03, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (1, 3), so I will move LEFT towards the dispatch area.
+      [Action] : MOVE LEFT
+
+  [step  32] Order: SKU_03   | Pos: (1, 1) | Hold: SKU_03   | Reward: -0.019
+      [Thought]: I am currently holding SKU_03, which is the current order. I am at position (1, 2). To deliver the item, I need to be in column 0 or 1. I will move LEFT to reach column 1.
+      [Action] : MOVE LEFT
+
+  [step  33] Order: SKU_03   | Pos: (1, 1) | Hold: SKU_03   | Reward: +1.857
+      [Thought]: I am at [1, 1] and holding SKU_03, which is the current order. Since I am in column 1, I can deliver it now.
+      [Action] : DELIVER
+
+  [step  34] Order: SKU_02   | Pos: (1, 1) | Hold: -        | Reward: -0.166
+      [Thought]: I am currently holding SKU_03, but the current order is for SKU_02. I cannot pick up SKU_02 while holding another item, and I cannot deliver SKU_03 because it is not the current order. Therefore, I must place SKU_03 in an available slot to free my hand. I will place it at my current position [1, 1].
+      [Action] : PLACE (1, 1)
+
+  [step  35] Order: SKU_02   | Pos: (2, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [1,1]. The target item SKU_02 is at [7,1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  36] Order: SKU_02   | Pos: (3, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [2, 1]. The target item SKU_02 is at [7, 1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  37] Order: SKU_02   | Pos: (4, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [3, 1] and the target item SKU_02 is at [7, 1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  38] Order: SKU_02   | Pos: (5, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [4, 1]. The target item SKU_02 is at [7, 1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  39] Order: SKU_02   | Pos: (6, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [5, 1]. The target item SKU_02 is at [7, 1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  40] Order: SKU_02   | Pos: (7, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [6, 1] and the target item SKU_02 is at [7, 1]. I need to move DOWN to reach the target location.
+      [Action] : MOVE DOWN
+  --- Subtotal at step  40: fulfilled=5 | total_reward=+8.042 ---
+
+  [step  41] Order: SKU_02   | Pos: (7, 1) | Hold: SKU_02   | Reward: -0.017
+      [Thought]: I am at [7, 1], which is the target location for SKU_02. I am not holding any item, so I will pick up SKU_02.
+      [Action] : PICK
+
+  [step  42] Order: SKU_02   | Pos: (7, 1) | Hold: SKU_02   | Reward: +2.358
+      [Thought]: I am at [7, 1] and holding SKU_02, which is the current order. Since I am in column 1, I can deliver it now.
+      [Action] : DELIVER
+
+  [step  43] Order: SKU_08   | Pos: (7, 1) | Hold: -        | Reward: -0.166
+      [Thought]: I am currently holding SKU_02, but the current order is SKU_08. I cannot pick up SKU_08 while holding another item. I am at [7, 1], which is currently unoccupied, so I will place SKU_02 here to clear my inventory.
+      [Action] : PLACE (7, 1)
+
+  [step  44] Order: SKU_08   | Pos: (6, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [7, 1]. The target item SKU_08 is at [5, 1]. I need to move UP to reach row 5.
+      [Action] : MOVE UP
+
+  [step  45] Order: SKU_08   | Pos: (5, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [6, 1]. The target item SKU_08 is at [5, 1]. I need to move UP to reach the target location.
+      [Action] : MOVE UP
+
+  [step  46] Order: SKU_08   | Pos: (5, 1) | Hold: SKU_08   | Reward: -0.016
+      [Thought]: I am at [5, 1], which is the target location for SKU_08. I am not holding any item, so I will pick up SKU_08.
+      [Action] : PICK
+
+  [step  47] Order: SKU_08   | Pos: (5, 1) | Hold: SKU_08   | Reward: +2.359
+      [Thought]: I am at [5, 1] and holding SKU_08, which is the current order. Since I am in column 1, I am in the dispatch area and can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  48] Order: SKU_00   | Pos: (5, 1) | Hold: -        | Reward: -0.166
+      [Thought]: I am currently holding SKU_08, but the current order is SKU_00. I cannot pick up SKU_00 while holding another item. I need to place SKU_08 in an available slot to free my hands. I am at [5, 1], which is not occupied, so I will place SKU_08 there.
+      [Action] : PLACE (5, 1)
+
+  [step  49] Order: SKU_00   | Pos: (4, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [5, 1]. The target item SKU_00 is at [3, 2]. I need to move UP to reach row 3.
+      [Action] : MOVE UP
+
+  [step  50] Order: SKU_00   | Pos: (3, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [4, 1]. The target SKU_00 is at [3, 2]. I need to move UP to row 3 and then RIGHT to column 2 to reach the item.
+      [Action] : MOVE UP
+
+  [step  51] Order: SKU_00   | Pos: (3, 2) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [3, 1]. The target item SKU_00 is at [3, 2]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  52] Order: SKU_00   | Pos: (3, 2) | Hold: SKU_00   | Reward: -0.016
+      [Thought]: I am at [3, 2], which is the target location for SKU_00. I am not holding any item, so I will pick up SKU_00.
+      [Action] : PICK
+
+  [step  53] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: -0.016
+      [Thought]: I am at [3, 2] and holding SKU_00. To deliver it, I need to be in column 0 or 1. I will move LEFT to reach column 1.
+      [Action] : MOVE LEFT
+
+  [step  54] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: +2.234
+      [Thought]: I am at [3,1] and I am holding SKU_00, which is the current order. Since I am in column 1, I can perform the DELIVER action to fulfill the order.
+      [Action] : DELIVER
+
+  [step  55] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: +1.484
+      [Thought]: I am at [3,1] and I am holding SKU_00, which is the current order. Since I am in column 1, I can perform the DELIVER action to fulfill the order.
+      [Action] : DELIVER
+
+  [step  56] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: +1.484
+      [Thought]: I am currently holding SKU_00 and I am at position (3, 1). Since column 1 is part of the dispatch area, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  57] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: +1.485
+      [Thought]: I am at [3, 1] and holding SKU_00, which is the current order. Since I am in column 1, I can deliver it now.
+      [Action] : DELIVER
+
+  [step  58] Order: SKU_01   | Pos: (3, 2) | Hold: SKU_00   | Reward: -0.015
+      [Thought]: I am currently holding SKU_00, but the current order is SKU_01. I cannot pick up SKU_01 while holding another item. I need to place SKU_00 in an empty slot first. I am at [3, 1] and the cell [3, 2] is empty and on the way to the target [3, 3]. I will move RIGHT to [3, 2].
+      [Action] : MOVE RIGHT
+
+  [step  59] Order: SKU_01   | Pos: (3, 2) | Hold: -        | Reward: -0.165
+      [Thought]: I am holding SKU_00, but the current order is SKU_01. I cannot pick up SKU_01 while holding another item, and I cannot deliver SKU_00 because it is not the current order. I must first place SKU_00 in an available slot. I will place it at my current position [3, 2].
+      [Action] : PLACE (3, 2)
+
+  [step  60] Order: SKU_01   | Pos: (3, 3) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [3, 2] and the target item SKU_01 is at [3, 3]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+  --- Subtotal at step  60: fulfilled=11 | total_reward=+18.774 ---
+
+  [step  61] Order: SKU_01   | Pos: (3, 3) | Hold: SKU_01   | Reward: -0.016
+      [Thought]: I am at [3, 3], which is the target location for SKU_01. I am not holding any item, so I will pick up SKU_01.
+      [Action] : PICK
+
+  [step  62] Order: SKU_01   | Pos: (3, 2) | Hold: SKU_01   | Reward: -0.016
+      [Thought]: I am currently holding SKU_01, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at (3, 3), so I will move LEFT towards the dispatch area.
+      [Action] : MOVE LEFT
+
+  [step  63] Order: SKU_01   | Pos: (3, 1) | Hold: SKU_01   | Reward: -0.016
+      [Thought]: I am at [3, 2] and holding SKU_01. To fulfill the order, I need to deliver it in column 0 or 1. I will move LEFT to reach column 1.
+      [Action] : MOVE LEFT
+
+  [step  64] Order: SKU_01   | Pos: (3, 1) | Hold: SKU_01   | Reward: +2.109
+      [Thought]: I am at [3, 1] and holding SKU_01, which is the current order. Since I am in column 1, I can deliver the item now.
+      [Action] : DELIVER
+
+  [step  65] Order: SKU_00   | Pos: (2, 1) | Hold: SKU_01   | Reward: -0.016
+      [Thought]: I am currently holding SKU_01, but the current order is SKU_00. I cannot pick up SKU_00 while holding another item. I need to place SKU_01 in an empty slot. I am at (3, 1), and (2, 1) is an empty cell. I will move to (2, 1) to place SKU_01 there.
+      [Action] : MOVE UP
+
+  [step  66] Order: SKU_00   | Pos: (2, 1) | Hold: -        | Reward: -0.165
+      [Thought]: I am currently holding SKU_01, but the current order is SKU_00. I cannot pick up SKU_00 while holding another item. I need to place SKU_01 in an empty slot to free my hand. Slot [2, 2] is currently empty and nearby.
+      [Action] : PLACE (2, 2)
+
+  [step  67] Order: SKU_00   | Pos: (3, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [2, 1]. The target item SKU_00 is at [3, 2]. I need to move DOWN to row 3 and then RIGHT to column 2 to reach the item.
+      [Action] : MOVE DOWN
+
+  [step  68] Order: SKU_00   | Pos: (3, 2) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [3, 1] and the target item SKU_00 is at [3, 2]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  69] Order: SKU_00   | Pos: (3, 2) | Hold: SKU_00   | Reward: -0.016
+      [Thought]: I am at [3, 2], which is the target location for SKU_00. I am not holding any item, so I will pick up SKU_00.
+      [Action] : PICK
+
+  [step  70] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: -0.016
+      [Thought]: I am at [3, 2] and holding SKU_00, which is the current order. I need to move to column 0 or 1 to deliver it. I will move LEFT to reach [3, 1].
+      [Action] : MOVE LEFT
+
+  [step  71] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: +2.234
+      [Thought]: I am at [3, 1] and holding SKU_00, which is the current order. Since I am in column 1, I can perform the DELIVER action immediately.
+      [Action] : DELIVER
+
+  [step  72] Order: SKU_00   | Pos: (3, 1) | Hold: SKU_00   | Reward: +1.484
+      [Thought]: I am at [3,1] and I am holding SKU_00, which is the current order. Since I am in column 1, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  73] Order: SKU_02   | Pos: (4, 1) | Hold: SKU_00   | Reward: -0.016
+      [Thought]: I am currently holding SKU_00, but the current order is SKU_02. I cannot pick up SKU_02 while holding another item. I need to place SKU_00 in an empty slot first. I am at [3, 1] and [4, 1] is empty, so I will move to [4, 1] to place SKU_00 there.
+      [Action] : MOVE DOWN
+
+  [step  74] Order: SKU_02   | Pos: (4, 1) | Hold: -        | Reward: -0.165
+      [Thought]: I am currently holding SKU_00, but the current order is for SKU_02. I cannot pick up another item while holding one. I need to place SKU_00 in a slot before I can proceed to retrieve SKU_02 at [7, 1]. I will place SKU_00 at my current position [4, 1], as it is not currently occupied by another item.
+      [Action] : PLACE (4, 1)
+
+  [step  75] Order: SKU_02   | Pos: (5, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [4, 1]. The target item SKU_02 is at [7, 1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  76] Order: SKU_02   | Pos: (6, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [5, 1]. The target item SKU_02 is at [7, 1]. I need to move DOWN to reach row 7.
+      [Action] : MOVE DOWN
+
+  [step  77] Order: SKU_02   | Pos: (7, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [6, 1] and the target item SKU_02 is at [7, 1]. I need to move DOWN to reach the target location.
+      [Action] : MOVE DOWN
+
+  [step  78] Order: SKU_02   | Pos: (7, 1) | Hold: SKU_02   | Reward: -0.017
+      [Thought]: I am at [7, 1], which is the target location for SKU_02. I am not holding any item, so I will pick up SKU_02.
+      [Action] : PICK
+
+  [step  79] Order: SKU_02   | Pos: (7, 1) | Hold: SKU_02   | Reward: +2.359
+      [Thought]: I am at [7, 1] and holding SKU_02, which is the current order. Since I am in column 1, I am in the dispatch area and can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step  80] Order: SKU_01   | Pos: (7, 1) | Hold: -        | Reward: -0.165
+      [Thought]: I am currently holding SKU_02, but the current order is SKU_01. I cannot pick up SKU_01 while holding another item. I need to place SKU_02 in an empty slot first. I am at [7, 1] and [7, 2] is currently empty, so I will place SKU_02 there.
+      [Action] : PLACE (7, 2)
+  --- Subtotal at step  80: fulfilled=15 | total_reward=+26.266 ---
+
+  [step  81] Order: SKU_01   | Pos: (6, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [7, 1]. The target item SKU_01 is at [2, 2]. I need to move UP to reach row 2.
+      [Action] : MOVE UP
+
+  [step  82] Order: SKU_01   | Pos: (5, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [6, 1]. The target item SKU_01 is at [2, 2]. I need to move UP to reach row 2.
+      [Action] : MOVE UP
+
+  [step  83] Order: SKU_01   | Pos: (4, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [5, 1]. The target item SKU_01 is at [2, 2]. I need to move UP to reach row 2.
+      [Action] : MOVE UP
+
+  [step  84] Order: SKU_01   | Pos: (3, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [4, 1]. The target item SKU_01 is at [2, 2]. I need to move UP to reach row 2.
+      [Action] : MOVE UP
+
+  [step  85] Order: SKU_01   | Pos: (2, 1) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [3, 1]. The target SKU_01 is at [2, 2]. I need to move UP to reach row 2.
+      [Action] : MOVE UP
+
+  [step  86] Order: SKU_01   | Pos: (2, 2) | Hold: -        | Reward: -0.015
+      [Thought]: I am at [2, 1] and the target item SKU_01 is at [2, 2]. I need to move RIGHT to reach the target location.
+      [Action] : MOVE RIGHT
+
+  [step  87] Order: SKU_01   | Pos: (2, 2) | Hold: SKU_01   | Reward: -0.017
+      [Thought]: I am at [2, 2], which is the target location for SKU_01. I am not holding any item, so I will pick up SKU_01.
+      [Action] : PICK
+
+  [step  88] Order: SKU_01   | Pos: (2, 1) | Hold: SKU_01   | Reward: -0.017
+      [Thought]: I am currently holding SKU_01, which is the current order. I need to deliver it to the dispatch area (column 0 or 1). I am at [2, 2], so I will move LEFT to [2, 1] to be in a position to deliver.
+      [Action] : MOVE LEFT
+
+  [step  89] Order: SKU_01   | Pos: (2, 1) | Hold: SKU_01   | Reward: +2.233
+      [Thought]: I am at [2,1] and I am holding SKU_01, which is the current order. Since I am in column 1, I can deliver the item now.
+      [Action] : DELIVER
+
+  [step  90] Order: SKU_00   | Pos: (2, 1) | Hold: -        | Reward: -0.166
+      [Thought]: I am holding SKU_01, but the current order is SKU_00. I cannot pick up SKU_00 while holding another item. I will place SKU_01 at my current position [2, 1] to free my hands so I can proceed to retrieve SKU_00.
+      [Action] : PLACE (2, 1)
+
+  [step  91] Order: SKU_00   | Pos: (3, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [2,1]. The target item SKU_00 is at [4,1]. I need to move DOWN to reach row 4.
+      [Action] : MOVE DOWN
+
+  [step  92] Order: SKU_00   | Pos: (4, 1) | Hold: -        | Reward: -0.016
+      [Thought]: I am at [3,1]. The target item SKU_00 is at [4,1]. I need to move DOWN to reach the target location.
+      [Action] : MOVE DOWN
+
+  [step  93] Order: SKU_00   | Pos: (4, 1) | Hold: SKU_00   | Reward: -0.017
+      [Thought]: I am at [4, 1], which is the target location for SKU_00. I am not holding any item, so I will pick up SKU_00.
+      [Action] : PICK
+
+  [step  94] Order: SKU_00   | Pos: (4, 1) | Hold: SKU_00   | Reward: +2.360
+      [Thought]: I am at [4, 1] and holding SKU_00, which is the current order. Since I am in column 1, I am in the dispatch area and can deliver the item.
+      [Action] : DELIVER
+
+  [step  95] Order: SKU_01   | Pos: (4, 1) | Hold: -        | Reward: -0.164
+      [Thought]: I am currently holding SKU_00, but the current order is SKU_01. I cannot pick up SKU_01 while holding another item, and I cannot deliver SKU_00 because it is not the current order. I need to place SKU_00 in an available slot to free my hands. I am at [4, 1], which is not occupied and is close to the dispatch area, making it a strategic location for the highly demanded SKU_00.
+      [Action] : PLACE (4, 1)
+
+  [step  96] Order: SKU_01   | Pos: (3, 1) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [4,1]. The target item SKU_01 is at [2,1]. I need to move UP to reach row 2.
+      [Action] : MOVE UP
+
+  [step  97] Order: SKU_01   | Pos: (2, 1) | Hold: -        | Reward: -0.014
+      [Thought]: I am at [3, 1] and the target item SKU_01 is at [2, 1]. I need to move UP to reach the target location.
+      [Action] : MOVE UP
+
+  [step  98] Order: SKU_01   | Pos: (2, 1) | Hold: SKU_01   | Reward: -0.016
+      [Thought]: I am at [2, 1], which is the target location for SKU_01. I am not holding any item, so I will pick up SKU_01.
+      [Action] : PICK
+
+  [step  99] Order: SKU_01   | Pos: (2, 1) | Hold: SKU_01   | Reward: +2.360
+      [Thought]: I am at [2,1] and I am holding SKU_01, which is the current order. Since I am in column 1, I can deliver the item immediately.
+      [Action] : DELIVER
+
+  [step 100] Order: SKU_04   | Pos: (2, 1) | Hold: -        | Reward: -0.163
+      [Thought]: I am currently holding SKU_01, but the current order is SKU_04. I cannot pick up another item while holding one, and I cannot deliver SKU_01 because it is not the current order. I need to place SKU_01 in an available slot. My current position [2, 1] is not occupied, so I will place SKU_01 there.
+      [Action] : PLACE (2, 1)
+  --- Subtotal at step 100: fulfilled=18 | total_reward=+32.513 ---
+
+  RESULT: score=0.5237 | fulfilled=18/19 | reward=32.51
+
+==================================================
+  BASELINE SCORES SUMMARY
+==================================================
+  STATIC_DEMAND                  0.8592
+  SHIFTING_DEMAND                0.2250
+  CONSTRAINED_HOT_ZONE           0.5237
+  AVERAGE                        0.5360
+==================================================
+
+Final results saved to gemini_results.json
