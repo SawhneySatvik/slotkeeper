@@ -21,7 +21,7 @@ tasks:
     difficulty: easy
     description: >
       Fixed demand distribution. Agent learns to relocate hot SKUs to the
-      hot zone (columns 0–1) for efficient retrieval. Scored on slot
+      hot zone (columns 0-1) for efficient retrieval. Scored on slot
       alignment quality and fulfillment efficiency.
 
   - id: SHIFTING_DEMAND

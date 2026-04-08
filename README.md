@@ -127,7 +127,7 @@ Hot zone capacity is limited to 6 slots. 12 SKUs compete for placement under bur
 
 | Endpoint    | Method | Description                                                                 |
 | ----------- | ------ | --------------------------------------------------------------------------- |
-| `/reset`    | POST   | Start new episode. Body: `{"task": "STATIC_DEMAND", "seed": 42}`            |
+| `/reset`    | POST   | Start new episode. Body optional. Defaults to `{"task": "STATIC_DEMAND", "seed": 42}`            |
 | `/step`     | POST   | Take one action. Body: `{"action": {"type": "MOVE", "direction": "RIGHT"}}` |
 | `/state`    | GET    | Full internal state dump                                                    |
 | `/tasks`    | GET    | List all tasks with descriptions and action schema                          |

@@ -125,12 +125,14 @@ def trajectory():
 
 
 @app.post("/reset")
-def reset(req: ResetRequest):
+def reset(req: Optional[ResetRequest] = None):
     """
     Start a new episode.
     Returns the initial Observation.
     """
     global _env, _current_task
+
+    req = req or ResetRequest()
 
     valid_tasks = ["STATIC_DEMAND", "SHIFTING_DEMAND", "CONSTRAINED_HOT_ZONE"]
     if req.task not in valid_tasks:
