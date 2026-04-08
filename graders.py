@@ -39,7 +39,7 @@ def grade_static_demand(trajectory: list[dict], env: SlotKeeperEnv) -> float:
         float in [0.0, 1.0]
     """
     if not trajectory:
-        return 0.0
+        return 0.1
 
     final_state = env.state()
 
@@ -80,7 +80,7 @@ def grade_static_demand(trajectory: list[dict], env: SlotKeeperEnv) -> float:
 
     # ── Final Score ──
     score = 0.5 * slot_quality_score + 0.5 * delivery_score
-    return round(min(max(score, 0.0), 1.0), 4)
+    return round(min(max(score, 0.001), 0.999), 4)
 
 
 # ──────────────────────────────────────────────────────────────
@@ -106,7 +106,7 @@ def grade_shifting_demand(trajectory: list[dict], env: SlotKeeperEnv) -> float:
         float in [0.0, 1.0]
     """
     if not trajectory:
-        return 0.0
+        return 0.1
 
     from environment import EPISODE_BUDGET
     phase_boundary_1 = EPISODE_BUDGET // 3
@@ -149,7 +149,7 @@ def grade_shifting_demand(trajectory: list[dict], env: SlotKeeperEnv) -> float:
     phase_3_score = score_phase(phase_3_steps, hot_sku_indices=[14, 15, 16, 17])
 
     score = 0.3 * phase_1_score + 0.3 * phase_2_score + 0.4 * phase_3_score
-    return round(min(max(score, 0.0), 1.0), 4)
+    return round(min(max(score, 0.001), 0.999), 4)
 
 
 # ──────────────────────────────────────────────────────────────
@@ -175,7 +175,7 @@ def grade_constrained_hot_zone(trajectory: list[dict], env: SlotKeeperEnv) -> fl
         float in [0.0, 1.0]
     """
     if not trajectory:
-        return 0.0
+        return 0.1
 
     # ── Component 1: Eviction Quality ──
     # Detect eviction events: step where a hot-zone item moves to warm/cold
@@ -208,7 +208,7 @@ def grade_constrained_hot_zone(trajectory: list[dict], env: SlotKeeperEnv) -> fl
     fulfillment_rate = final_state["orders_fulfilled"] / max(final_state["total_orders"], 1)
 
     score = 0.5 * eviction_score + 0.5 * fulfillment_rate
-    return round(min(max(score, 0.0), 1.0), 4)
+    return round(min(max(score, 0.001), 0.999), 4)
 
 
 # ──────────────────────────────────────────────────────────────
