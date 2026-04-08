@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.scripts]
-server = "server.app:app"
+server = "server:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
