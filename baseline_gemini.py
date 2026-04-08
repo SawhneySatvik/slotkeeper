@@ -22,7 +22,7 @@ from graders import grade_episode
 
 # ── Config ──
 MODEL = "gemma-4-31b-it"
-MAX_STEPS_PER_TASK = 100
+MAX_STEPS_PER_TASK = 50
 TASKS = ["STATIC_DEMAND", "SHIFTING_DEMAND", "CONSTRAINED_HOT_ZONE"]
 SEED = 42
 

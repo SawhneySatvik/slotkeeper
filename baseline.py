@@ -28,7 +28,7 @@ from graders import grade_episode
 
 # ── Config ──
 MODEL = "gpt-4o-mini"         # Cheap model for baseline — judges re-run with Nemotron
-MAX_STEPS_PER_TASK = 100      # Cap steps to control cost during baseline
+MAX_STEPS_PER_TASK = 50      # Cap steps to control cost during baseline
 TASKS = ["STATIC_DEMAND", "SHIFTING_DEMAND", "CONSTRAINED_HOT_ZONE"]
 SEED = 42                     # Fixed seed for reproducibility
 

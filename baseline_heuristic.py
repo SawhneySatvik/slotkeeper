@@ -13,7 +13,7 @@ import json
 from environment import SlotKeeperEnv, Action, ActionType, Direction
 
 TASKS = ["STATIC_DEMAND", "SHIFTING_DEMAND", "CONSTRAINED_HOT_ZONE"]
-MAX_STEPS = 30000000000
+MAX_STEPS = 30000
 
 def get_manhattan_move(current: tuple[int, int], target: tuple[int, int]) -> Direction:
     """Calculates the next step to reach a target."""
